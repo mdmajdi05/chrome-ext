@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Fill - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <div class="header-icon">⚡</div>
+        <div class="header-text">
+          <h1>Magic Fill</h1>
+          <p>Smart Auto Fill Extension Settings</p>
+        </div>
+        <div class="header-actions">
+          <div class="toggle-switch" id="mainToggle">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Profile Status -->
+    <div class="active-profile-banner" id="activeProfileBanner" style="display: none;">
+      <div class="banner-content">
+        <div class="banner-icon">✅</div>
+        <div class="banner-text">
+          <div class="banner-title">Active Profile</div>
+          <div class="banner-subtitle" id="activeProfileText">No profile selected</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Left Column: Profiles -->
+      <div class="left-column">
+        <div class="section">
+          <div class="section-header">
+            <h2>Profiles</h2>
+            <button class="btn btn-primary" id="createProfileBtn">
+              <span class="btn-icon">+</span>
+              Create Profile
+            </button>
+          </div>
+          
+          <div class="profile-list" id="profileList">
+            <!-- Profiles will be populated here -->
+          </div>
+          
+          <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">📋</div>
+            <h3>No Profiles Yet</h3>
+            <p>Create your first profile to start using Magic Fill</p>
+            <button class="btn btn-primary" id="createFirstProfileBtn">
+              <span class="btn-icon">+</span>
+              Create Your First Profile
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Editor & Demo -->
+      <div class="right-column">
+        <!-- Profile Editor -->
+        <div class="section" id="profileEditorSection" style="display: none;">
+          <div class="section-header">
+            <h2>Edit Profile</h2>
+            <button class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+          </div>
+          
+          <div class="profile-editor">
+            <div class="form-group">
+              <label for="profileName">Profile Name</label>
+              <input type="text" id="profileName" placeholder="Enter profile name">
+            </div>
+            
+            <div class="form-group">
+              <label>Profile Fields</label>
+              <div class="fields-container" id="fieldsContainer">
+                <!-- Fields will be populated here -->
+              </div>
+              <button class="btn btn-secondary" id="addFieldBtn">
+                <span class="btn-icon">+</span>
+                Add Field
+              </button>
+            </div>
+            
+            <div class="form-actions">
+              <button class="btn btn-primary" id="saveProfileBtn">Save Profile</button>
+              <button class="btn btn-outline" id="deleteProfileBtn" style="display: none;">Delete Profile</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Section -->
+        <div class="section">
+          <div class="section-header">
+            <h2>Demo Form</h2>
+            <p>Test your auto-fill functionality</p>
+          </div>
+          
+          <div class="demo-form">
+            <div class="form-group">
+              <label for="demoEmail">Email</label>
+              <input type="email" id="demoEmail" placeholder="Enter your email">
+            </div>
+            
+            <div class="form-group">
+              <label for="demoPhone">Phone</label>
+              <input type="tel" id="demoPhone" placeholder="Enter your phone">
+            </div>
+            
+            <div class="form-group">
+              <label for="demoOtp">OTP Code (6 digits)</label>
+              <input type="text" id="demoOtp" placeholder="Enter OTP" maxlength="6">
+            </div>
+            
+            <div class="form-group">
+              <label for="demoName">Full Name</label>
+              <input type="text" id="demoName" placeholder="Enter your name">
+            </div>
+            
+            <button class="btn btn-secondary" id="clearDemoBtn">Clear Demo Form</button>
+          </div>
+        </div>
+
+        <!-- Clipboard Monitor -->
+        <div class="section">
+          <div class="section-header">
+            <h2>Clipboard Monitor</h2>
+            <button class="btn btn-outline" id="refreshClipboardBtn">Refresh</button>
+          </div>
+          
+          <div class="clipboard-monitor" id="clipboardMonitor">
+            <div class="clipboard-status">
+              <div class="status-indicator"></div>
+              <span>Monitoring clipboard...</span>
+            </div>
+            <div class="clipboard-content" id="clipboardContent">
+              <p>No clipboard data detected</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel">
+      <div class="section-header">
+        <h2>Extension Settings</h2>
+      </div>
+      
+      <div class="settings-grid">
+        <div class="setting-item">
+          <div class="setting-content">
+            <div class="setting-title">Clipboard Auto Fill</div>
+            <div class="setting-description">Automatically fill fields using clipboard data</div>
+          </div>
+          <div class="toggle-switch" id="clipboardAutoFillToggle">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-content">
+            <div class="setting-title">Instant Fill</div>
+            <div class="setting-description">Fill fields immediately when detected</div>
+          </div>
+          <div class="toggle-switch" id="instantFillToggle">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-content">
+            <div class="setting-title">Respect User Edits</div>
+            <div class="setting-description">Don't overwrite manually entered data</div>
+          </div>
+          <div class="toggle-switch" id="respectUserEditsToggle">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-content">
+            <div class="setting-title">Fill Optional Fields</div>
+            <div class="setting-description">Also fill non-required form fields</div>
+          </div>
+          <div class="toggle-switch" id="fillOptionalFieldsToggle">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        
+        <div class="setting-item">
+          <div class="setting-content">
+            <div class="setting-title">Smart OTP Detection</div>
+            <div class="setting-description">Automatically detect and fill OTP codes</div>
+          </div>
+          <div class="toggle-switch" id="smartOtpDetectionToggle">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        
+        <div class="setting-item full-width">
+          <div class="setting-content">
+            <div class="setting-title">Clipboard Time Limit</div>
+            <div class="setting-description">How long to keep clipboard data (minutes)</div>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="clipboardTimeLimitSlider" min="1" max="30" value="5">
+            <span class="slider-value" id="clipboardTimeLimitValue">5 minutes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Profile Modal -->
+  <div class="modal" id="createProfileModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create New Profile</h3>
+        <button class="modal-close" id="closeCreateModalBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="newProfileName">Profile Name</label>
+          <input type="text" id="newProfileName" placeholder="e.g., Personal Info">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="cancelCreateBtn">Cancel</button>
+        <button class="btn btn-primary" id="confirmCreateBtn">Create Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

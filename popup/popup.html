@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Fill Majdi</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <div class="header-icon">⚡</div>
+        <div class="header-text">
+          <h1>Magic Filler by-majdi</h1>
+          <p>Smart Auto Filler developed by Majdi</p>
+        </div>
+        <div class="loading-indicator" id="loadingIndicator" style="display: none;">⏳</div>
+      </div>
+    </div>
+
+    <!-- Status Section -->
+    <div class="status-section">
+      <div class="status-item">
+        <span class="status-label">Extension</span>
+        <div class="toggle-switch" id="enableToggle">
+          <div class="toggle-slider"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Info -->
+    <div class="profile-section" id="profileInfo">
+      <div class="profile-header">
+        <div class="profile-icon">👤</div>
+        <div class="profile-details">
+          <div class="profile-name" id="profileName">Loading...</div>
+          <div class="profile-fields" id="profileFields">Checking profiles...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-section">
+      <button class="btn btn-primary" id="triggerFill">
+        <span class="btn-icon">🚀</span>
+        <span>Auto Fill Now</span>
+      </button>
+      
+      <button class="btn btn-secondary" id="openSettings">
+        <span class="btn-icon">⚙️</span>
+        <span>Open Settings</span>
+      </button>
+      
+      <button class="btn btn-outline" id="clearClipboard">
+        <span class="btn-icon">🗑️</span>
+        <span>Clear Clipboard</span>
+      </button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value" id="fieldsFilled">0</div>
+          <div class="stat-label">Fields Filled</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="pagesVisited">0</div>
+          <div class="stat-label">Pages Visited</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="clipboardItems">0</div>
+          <div class="stat-label">Clipboard Items</div>
+        </div>
+      </div>
+      
+      <div class="active-profile">
+        <span class="active-profile-label">Active Profile:</span>
+        <span class="active-profile-name" id="activeProfileName">None</span>
+      </div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
